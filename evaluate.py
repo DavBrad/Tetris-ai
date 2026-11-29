@@ -31,6 +31,4 @@ def evaluate(path, episodes=50):
 
 if __name__ == "__main__":
     evaluate("tetris_dqnclears_m1_100")
-    evaluate("tetris_dqnclears_m1-1_100")
-    evaluate("tetris_dqnclears_m1-2_100")
-    evaluate("tetris_dqnclears_m1-3_100")
+    evaluate("tetris_dqnclears_m1-5_5000")

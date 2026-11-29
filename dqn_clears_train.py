@@ -22,7 +22,7 @@ def main(model_name):
     model = DQN("MlpPolicy",
                  env,
                  learning_rate=1e-4,
-                 buffer_size=100_000,
+                 buffer_size=500_000,
                  learning_starts=1_000,
                  batch_size=64,
                  gamma=1,
@@ -30,7 +30,7 @@ def main(model_name):
                  train_freq=4,
                  target_update_interval=10_000,
                  gradient_steps=1,
-                 exploration_fraction=0.3,
+                 exploration_fraction=0.15,
                  exploration_initial_eps=1.0,
                  exploration_final_eps=0.05,
                  verbose=1,
@@ -40,7 +40,7 @@ def main(model_name):
                  policy_kwargs = dict(
                      activation_fn = torch.nn.ReLU,
                      net_arch=[256, 128]))
-    model.learn(total_timesteps=100_000, progress_bar=True)
+    model.learn(total_timesteps=5_000_000, progress_bar=True)
     #model.learn(total_timesteps=500_000, progress_bar=True)
     model.save(model_name)
     env.close()
@@ -59,7 +59,8 @@ def linear_schedule(initial_value: float):
     return func
 
 if __name__ == "__main__":
-    main("tetris_dqnclears_m1.3_100") #Format: m1 (Model 1) 100(100k timesteps)
+    #main("tetris_dqnclears_m1-5_5000") #Format: m1 (Model 1) 100(100k timesteps)
+    continue_training("tetris_dqnclears_m1-5_5000", "tetris_dqnclears_m1-5_10000", 5_000_000)
     #for i in range(2, 24):
     #            continue_training(f"tetris_dqnclears_m1_{i * 1000}", f"tetris_dqnclears_m1_{(i+1)*1000}", 1_000_000)
 
