@@ -27,5 +27,6 @@ def evaluate(path, episodes=1000):
 
 if __name__ == "__main__":
     #evaluate("tetris_dqnclears_m1_100")
-    evaluate("tetris_dqnclears_m1-5_5000")
-    evaluate("tetris_dqnclears_m1-5_10000")
+    #evaluate("tetris_dqnclears_m1-5_5000")
+    #evaluate("tetris_dqnclears_m1-6_5000")
+    evaluate("tetris_dqnclears_m1-6_10000")
