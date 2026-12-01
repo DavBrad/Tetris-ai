@@ -86,3 +86,16 @@ def make_placement_env(
         lambda observation: observation.astype(np.float32),
         observation_space=grouped_env.observation_space,
     )
+
+
+env = make_placement_env()
+
+print("Wrapped environment:", env)
+print("Action space:", env.action_space)
+print("Observation space:", env.observation_space)
+
+print("Underlying environment:", env.unwrapped)
+print("Underlying action space:", env.unwrapped.action_space)
+print("Underlying observation space:", env.unwrapped.observation_space)
+
+env.close()
