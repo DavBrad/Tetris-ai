@@ -28,9 +28,14 @@ def load_agent(agent: str, model: Path | None):
 
     import torch
 
+    torch.set_num_threads(1)
+    if agent == "board":
+        from board_dqn_train import BoardDQNAgent
+
+        return BoardDQNAgent.load(model)
+
     from feature_dqn_train import FeatureDQNAgent
 
-    torch.set_num_threads(1)
     return FeatureDQNAgent.load(model)
 
 
@@ -89,7 +94,7 @@ def evaluate(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--agent", choices=["heuristic", "learned"], required=True)
+    parser.add_argument("--agent", choices=["heuristic", "learned", "board"], required=True)
     parser.add_argument("--model", type=Path, default=Path("models/feature_dqn.pt"))
     parser.add_argument("--episodes", type=int, default=1_000)
     parser.add_argument("--seed", type=int, default=42)
