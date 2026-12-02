@@ -8,7 +8,7 @@ class CandidateQNetwork(QNetwork):
         super().__init__(*args, **kwargs)
 
 
-        # MX1
+       #MX1
         # self.q_net = nn.Sequential(
         #     nn.Linear(200, 256),
         #     nn.ReLU(),
@@ -20,15 +20,15 @@ class CandidateQNetwork(QNetwork):
         # )
         
         #MX2
-        self.q_net = nn.Sequential(
-             nn.Linear(200, 64),
-             nn.ReLU(),
+        # self.q_net = nn.Sequential(
+        #      nn.Linear(200, 64),
+        #      nn.ReLU(),
 
-             nn.Linear(64, 64),
-             nn.ReLU(),
+        #      nn.Linear(64, 64),
+        #      nn.ReLU(),
 
-             nn.Linear(64, 1)
-         )
+        #      nn.Linear(64, 1)
+        #  )
 
         #MX3, Simple model with just 1 hidden layer with 100 neurons
         # self.q_net = nn.Sequential(
@@ -38,19 +38,19 @@ class CandidateQNetwork(QNetwork):
         #       nn.Linear(100, 1)
         #   )
 
-        #MX4, Deep and more narrow network, three layers of 128 neurons each
-        # self.q_net = nn.Sequential(
-        #             nn.Linear(200, 128),
-        #             nn.ReLU(),
+        #MX4, Deep and more narrow network, three layers of 64 neurons each
+        self.q_net = nn.Sequential(
+                    nn.Linear(200, 64),
+                    nn.ReLU(),
         
-        #             nn.Linear(128, 128),
-        #             nn.ReLU(),
+                    nn.Linear(64, 64),
+                    nn.ReLU(),
 
-        #             nn.Linear(128, 128),
-        #             nn.ReLU(),
+                    nn.Linear(64, 64),
+                    nn.ReLU(),
         
-        #             nn.Linear(128, 1)
-        #         )
+                    nn.Linear(64, 1)
+                )
 
     def forward(self, obs):
         features = self.extract_features(
