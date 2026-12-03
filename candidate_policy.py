@@ -53,29 +53,29 @@ class CandidateQNetwork(QNetwork):
         #         )
 
         #MX5
-        self.q_net = nn.Sequential(
-                    nn.Linear(200, 128),
-                    nn.ReLU(),
+        # self.q_net = nn.Sequential(
+        #             nn.Linear(200, 128),
+        #             nn.ReLU(),
         
-                    nn.Linear(128, 128),
-                    nn.ReLU(),
+        #             nn.Linear(128, 128),
+        #             nn.ReLU(),
         
-                    nn.Linear(128, 1)
-                )
+        #             nn.Linear(128, 1)
+        #         )
 
         #MX7, Deep and wide network, three hidden layers with 256 neurons each
-        # self.q_net = nn.Sequential(
-        #                     nn.Linear(200, 256),
-        #                     nn.ReLU(),
+        self.q_net = nn.Sequential(
+                            nn.Linear(200, 256),
+                            nn.ReLU(),
                 
-        #                     nn.Linear(256, 256),
-        #                     nn.ReLU(),
+                            nn.Linear(256, 256),
+                            nn.ReLU(),
         
-        #                     nn.Linear(256, 256),
-        #                     nn.ReLU(),
+                            nn.Linear(256, 256),
+                            nn.ReLU(),
                 
-        #                     nn.Linear(256, 1)
-        #                 )
+                            nn.Linear(256, 1)
+                  
 
     def forward(self, obs):
         features = self.extract_features(
