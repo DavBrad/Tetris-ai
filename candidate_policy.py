@@ -9,15 +9,15 @@ class CandidateQNetwork(QNetwork):
 
 
        #MX1
-        # self.q_net = nn.Sequential(
-        #     nn.Linear(200, 256),
-        #     nn.ReLU(),
+        self.q_net = nn.Sequential(
+            nn.Linear(200, 256),
+            nn.ReLU(),
 
-        #     nn.Linear(256, 256),
-        #     nn.ReLU(),
+            nn.Linear(256, 256),
+            nn.ReLU(),
 
-        #     nn.Linear(256, 1)
-        # )
+            nn.Linear(256, 1)
+        )
         
         #MX2
         # self.q_net = nn.Sequential(
@@ -30,12 +30,12 @@ class CandidateQNetwork(QNetwork):
         #      nn.Linear(64, 1)
         #  )
 
-        #MX3, Simple model with just 1 hidden layer with 100 neurons
+        #MX3, Simple model with just 1 hidden layer with 512 neurons
         # self.q_net = nn.Sequential(
-        #       nn.Linear(200, 100),
+        #       nn.Linear(200, 512),
         #       nn.ReLU(),
 
-        #       nn.Linear(100, 1)
+        #       nn.Linear(512, 1)
         #   )
 
         #MX4, Deep and more narrow network, three layers of 64 neurons each
@@ -64,17 +64,19 @@ class CandidateQNetwork(QNetwork):
         #         )
 
         #MX7, Deep and wide network, three hidden layers with 256 neurons each
-        self.q_net = nn.Sequential(
-                            nn.Linear(200, 256),
-                            nn.ReLU(),
+        # self.q_net = nn.Sequential(
+        #                     nn.Linear(200, 256),
+        #                     nn.ReLU(),
                 
-                            nn.Linear(256, 256),
-                            nn.ReLU(),
+        #                     nn.Linear(256, 256),
+        #                     nn.ReLU(),
         
-                            nn.Linear(256, 256),
-                            nn.ReLU(),
+        #                     nn.Linear(256, 256),
+        #                     nn.ReLU(),
                 
-                            nn.Linear(256, 1)
+        #                     nn.Linear(256, 1))
+        
+        
                   
 
     def forward(self, obs):
@@ -85,13 +87,18 @@ class CandidateQNetwork(QNetwork):
 
         batch_size = features.shape[0]
 
-        candidates = features.reshape(
+        candidates = features[:, :8000].reshape(
             batch_size, 40, 200
         )
 
-        scores = self.q_net(candidates) # Apply same network to all 40 candidates
+        mask = features[:, 8000:8040].bool()
 
-        return scores.squeeze(-1) # (batch, 40)
+        scores = self.q_net(candidates).squeeze(-1) # Apply same network to all 40 candidates, (batch, 40)
+
+        # Prevent illegal actions from being selected
+        scores = scores.masked_fill(~mask, -1e9) 
+
+        return scores.squeeze(-1)
 
 class CandidateDQNPolicy(DQNPolicy):
     def make_q_net(self):

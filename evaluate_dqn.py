@@ -1,10 +1,11 @@
 import numpy as np
 from stable_baselines3 import DQN
-from dqn_clears_train import create_env
+from masked_dqn import MaskedCandidateDQN
+from dqn_clears_train2 import create_env
 
 def evaluate(path, episodes=1000):
     env = create_env()
-    model = DQN.load(path, env=env)
+    model = MaskedCandidateDQN.load(path, env=env)
     final_heights = []
     pieces_placed = []
 
@@ -19,7 +20,7 @@ def evaluate(path, episodes=1000):
         pieces_placed.append(count)
         
     print(f"Mean pieces placed: {np.mean(pieces_placed):.2f}")
-    base = env.unwrapped
+    #base = env.unwrapped
 
     env.close()
 
@@ -29,5 +30,6 @@ if __name__ == "__main__":
     #evaluate("tetris_dqnclears_m1_100")
     #evaluate("tetris_dqnclears_m1-5_5000")
     #evaluate("tetris_dqnclears_m1-6_5000")
-    evaluate("tetris_dqnclears_mX-5_5000")
+    #evaluate("tetris_dqnclears_mY_5000")
+    evaluate("tetris_dqnclears_mY3_5000")
 
