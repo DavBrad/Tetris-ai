@@ -75,6 +75,14 @@ class CandidateQNetwork(QNetwork):
         #                     nn.ReLU(),
                 
         #                     nn.Linear(256, 1))
+
+        #MX8, Shallow and very wide network, one hidden layer with 2048 neurons
+                # self.q_net = nn.Sequential(
+                #       nn.Linear(200, 2048),
+                #       nn.ReLU(),
+
+                #       nn.Linear(2048, 1)
+                #   )
         
         
                   
