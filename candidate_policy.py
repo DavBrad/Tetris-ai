@@ -9,15 +9,15 @@ class CandidateQNetwork(QNetwork):
 
 
        #MX1
-        self.q_net = nn.Sequential(
-            nn.Linear(200, 256),
-            nn.ReLU(),
+        # self.q_net = nn.Sequential(
+        #     nn.Linear(200, 256),
+        #     nn.ReLU(),
 
-            nn.Linear(256, 256),
-            nn.ReLU(),
+        #     nn.Linear(256, 256),
+        #     nn.ReLU(),
 
-            nn.Linear(256, 1)
-        )
+        #     nn.Linear(256, 1)
+        # )
         
         #MX2
         # self.q_net = nn.Sequential(
@@ -77,12 +77,12 @@ class CandidateQNetwork(QNetwork):
         #                     nn.Linear(256, 1))
 
         #MX8, Shallow and very wide network, one hidden layer with 2048 neurons
-                # self.q_net = nn.Sequential(
-                #       nn.Linear(200, 2048),
-                #       nn.ReLU(),
+        self.q_net = nn.Sequential(
+                nn.Linear(200, 2048),
+                nn.ReLU(),
 
-                #       nn.Linear(2048, 1)
-                #   )
+                nn.Linear(2048, 1)
+            )
         
         
                   
