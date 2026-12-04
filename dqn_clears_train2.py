@@ -11,35 +11,35 @@ import torch
 
 from environment import make_placement_env
 from clears_reward import ClearRewardWrapper
-from dqn_action_mask_wrapper import DQNActionMaskWrapper
+#from dqn_action_mask_wrapper import DQNActionMaskWrapper
 
 from candidate_policy import CandidateDQNPolicy
-from masked_dqn import MaskedCandidateDQN
+#from masked_dqn import MaskedCandidateDQN
 
 SEED = 42
 
 def create_env():
     env = make_placement_env(render_mode="rgb_array")
     #env = gym.wrappers.HumanRendering(env)
-    env = DQNActionMaskWrapper(env)
+    #env = DQNActionMaskWrapper(env)
     env = ClearRewardWrapper(env)
     return env
 
 def main(model_name):
     np.random.seed(SEED)
     env = create_env()
-    model = MaskedCandidateDQN(CandidateDQNPolicy,
+    model = DQN(CandidateDQNPolicy,
                  env,
                  learning_rate=1e-4,
                  buffer_size=500_000,
                  learning_starts=1_000,
                  batch_size=64,
-                 gamma=1,
+                 gamma=0.95,
                  tau=1,
                  train_freq=4,
                  target_update_interval=10_000,
                  gradient_steps=1,
-                 exploration_fraction=0.5,
+                 exploration_fraction=0.15,
                  exploration_initial_eps=1.0,
                  exploration_final_eps=0.05,
                  verbose=1,
@@ -65,7 +65,7 @@ def linear_schedule(initial_value: float):
     return func
 
 if __name__ == "__main__":
-    main("tetris_dqnclears_mY8_5000") #Format: m1 (Model 1) 100(100k timesteps)
+    main("tetris_dqnclears_mY6-3_5000") #Format: m1 (Model 1) 100(100k timesteps)
     #continue_training("tetris_dqnclears_m1-6_10000", "tetris_dqnclears_m1-5_10000", 5_000_000)
     #for i in range(2, 24):
     #            continue_training(f"tetris_dqnclears_m1_{i * 1000}", f"tetris_dqnclears_m1_{(i+1)*1000}", 1_000_000)

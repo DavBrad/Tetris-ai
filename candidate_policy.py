@@ -63,6 +63,17 @@ class CandidateQNetwork(QNetwork):
         #             nn.Linear(128, 1)
         #         )
 
+        #MX6 
+        self.q_net = nn.Sequential(
+                    nn.Linear(200, 512),
+                    nn.ReLU(),
+        
+                    nn.Linear(512, 512),
+                    nn.ReLU(),
+        
+                    nn.Linear(512, 1)
+                )
+
         #MX7, Deep and wide network, three hidden layers with 256 neurons each
         # self.q_net = nn.Sequential(
         #                     nn.Linear(200, 256),
@@ -77,12 +88,15 @@ class CandidateQNetwork(QNetwork):
         #                     nn.Linear(256, 1))
 
         #MX8, Shallow and very wide network, one hidden layer with 2048 neurons
-        self.q_net = nn.Sequential(
-                nn.Linear(200, 2048),
-                nn.ReLU(),
+        # self.q_net = nn.Sequential(
+        #         nn.Linear(200, 1024),
+        #         nn.ReLU(),
 
-                nn.Linear(2048, 1)
-            )
+        #         nn.Linear(1024, 1024),
+        #         nn.ReLU(),
+
+        #         nn.Linear(1024, 1)
+        #     )
         
         
                   
@@ -106,7 +120,7 @@ class CandidateQNetwork(QNetwork):
         # Prevent illegal actions from being selected
         scores = scores.masked_fill(~mask, -1e9) 
 
-        return scores.squeeze(-1)
+        return scores
 
 class CandidateDQNPolicy(DQNPolicy):
     def make_q_net(self):

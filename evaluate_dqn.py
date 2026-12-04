@@ -31,5 +31,5 @@ if __name__ == "__main__":
     #evaluate("tetris_dqnclears_m1-5_5000")
     #evaluate("tetris_dqnclears_m1-6_5000")
     #evaluate("tetris_dqnclears_mY_5000")
-    evaluate("tetris_dqnclears_mY-2_5000")
+    evaluate("tetris_dqnclears_mY6-2_5000")
 
